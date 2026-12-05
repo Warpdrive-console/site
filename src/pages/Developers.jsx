@@ -6,19 +6,19 @@ import '../styles/splits.css'
 const steps = [
   {
     title: 'Build',
-    body: 'Make your game in any engine that exports to the web or to Android.',
+    body: 'Make your game with the engine you already like, web or native. No dev kit to buy and no application to fill in.',
   },
   {
     title: 'Sideload',
-    body: 'Copy builds onto your own Warpdrive and test them on the real screen and controls.',
+    body: 'Put builds straight onto your own Warpdrive to test them on the real screen and real controls.',
   },
   {
     title: 'Share',
-    body: 'Post free builds to the homebrew store whenever you want, and ask for feedback in originChats.',
+    body: 'Publish free builds to the homebrew store any time, and get feedback in originChats while you work.',
   },
   {
     title: 'Release',
-    body: 'Submit your game to the Warpdrive store. You keep 90% of digital sales and 75% of cartridge sales.',
+    body: 'Submit to the Warpdrive store. Sell digitally and keep 90%, or press cartridges and keep 75%.',
   },
 ]
 
@@ -26,19 +26,20 @@ export default function Developers() {
   return (
     <>
       <header className="page-head wrap">
-        <h1>Make games for Warpdrive</h1>
+        <h1>Make games for Warpdrive, for free</h1>
         <p className="lede">
-          It's free. There's no dev kit to buy, you don't have to apply, and you can use
-          the engine you already know.
+          No kit to buy, nothing to apply for, no gatekeeping. If you can build it, you can
+          run it on Warpdrive and share it.
         </p>
       </header>
 
       <section className="section">
         <div className="wrap">
-          <h2>Bring your own engine</h2>
+          <h2>Bring the engine you already use</h2>
           <p className="runtime-lede">
-            Warpdrive runs web games in a built-in browser engine, and native games as
-            Android builds. If your engine exports to either, your game will run.
+            Warpdrive gives web and native developers the same footing: a built-in web
+            runtime for HTML5 exports, and Android binary support for everything that
+            compiles. If your engine ships either, it ships here.
           </p>
           <div className="runtimes">
             <article className="runtime glass">
@@ -74,19 +75,20 @@ export default function Developers() {
             <span>720</span>
           </div>
           <div>
-            <h2>One machine to test on</h2>
+            <h2>One machine to design for</h2>
             <p>
-              Every Warpdrive has the same hardware: a Snapdragon 778G-class chip, 8 GB of
-              LPDDR4X, a 720 × 720 screen, two Hall effect sticks and two analog triggers.
-              If it runs well on yours, it runs well on everyone's.
+              Every Warpdrive pairs a Snapdragon 778G-class chip with 8 GB of LPDDR4X, a
+              720 × 720 square display, two Hall effect sticks and two analog triggers.
+              Design for one screen and one set of controls, and it plays the way you meant
+              on every unit.
             </p>
             <p>
-              A jam game runs fine without any tuning. A bigger game will need some
-              optimizing, and the fixed hardware makes that work go further.
+              There's enough headroom that a jam build runs fine out of the box, and enough
+              of a ceiling that optimizing a bigger game really pays off.
             </p>
             <p>
-              The square screen fits UI without letterboxing, and pixel art scales cleanly
-              at 2×, 3× and 4×.
+              Square makes some things easier than you'd think: UI fits without
+              letterboxing, and pixel art scales cleanly at 2×, 3× and 4×.
             </p>
           </div>
         </div>
@@ -95,10 +97,10 @@ export default function Developers() {
       <section className="section">
         <div className="wrap split-band glass">
           <div>
-            <h2>What you keep</h2>
+            <h2>You made it, you keep most of it</h2>
             <p>
-              Digital and cartridge sales split differently. Publishing to the homebrew
-              store is free.
+              Physical cartridges have a different split from digital titles, and homebrew
+              is always free to publish.
             </p>
           </div>
           <Splits />
@@ -107,7 +109,7 @@ export default function Developers() {
 
       <section className="section">
         <div className="wrap">
-          <h2>From first build to release</h2>
+          <h2>From idea to release</h2>
           <ol className="steps">
             {steps.map((s, i) => (
               <li key={s.title} className="step">
@@ -140,10 +142,10 @@ export default function Developers() {
 
       <section className="section join">
         <div className="wrap join-inner">
-          <h2>Stuck on something?</h2>
+          <h2>Ask anything, share everything</h2>
           <p>
-            Ask on Discord, where the team and other developers hang out. The SDKs, issues
-            and examples are on GitHub.
+            The team and other developers hang out in the Discord. The SDKs, issues and
+            examples live on GitHub.
           </p>
           <div className="actions">
             <a className="gel" href={links.discord} target="_blank" rel="noreferrer">Join the Discord</a>

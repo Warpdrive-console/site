@@ -23,17 +23,17 @@ const stores = [
   {
     name: 'Warpdrive store',
     tag: 'Curated',
-    body: 'Finished games, checked by us before they go up. Buy them as downloads or on cartridge.',
+    body: 'Finished games, submitted by their developers and checked before they go up. Digital or on cartridge.',
   },
   {
     name: 'Homebrew store',
     tag: 'Open',
-    body: 'Experiments, tools and unfinished projects. Free to publish and free to browse.',
+    body: 'Experiments, tools and works in progress. Anyone can publish, and everything is free to browse.',
   },
   {
     name: 'Themes and frontends',
     tag: 'Free',
-    body: 'Skins, layouts and full replacement frontends made by other players. Install one, and remove it whenever you like.',
+    body: 'Skins, layouts and whole custom frontends from the community. All of it free, all of it removable.',
   },
 ]
 
@@ -44,10 +44,10 @@ export default function Home() {
         <div className="sky-clouds" aria-hidden="true" />
         <div className="wrap hero-grid">
           <div className="hero-square glass">
-            <h1>A handheld with a cartridge slot</h1>
+            <h1>Own every game you play.</h1>
             <p className="lede">
-              Warpdrive plays cartridges and downloaded games from one library. Put your own
-              games on it, reskin the whole interface, and play with friends.
+              Warpdrive is an indie handheld for cartridges and digital games. Mod it,
+              sideload to it, make games for it, and play with friends.
             </p>
             <div className="actions">
               <Link className="gel" to="/gamers">See the handheld</Link>
@@ -78,27 +78,27 @@ export default function Home() {
             <li>
               <h3>Cartridges and downloads</h3>
               <p>
-                Games come on cartridges or as downloads, and both end up in the same library.
-                There's no subscription, so a game you bought keeps working whatever happens
-                to the store.
+                Slot in a cartridge or download a game — both share one library. Either way
+                you own it: no subscription to keep playing, and nothing that disappears if
+                a store closes.
               </p>
             </li>
             <li>
-              <h3>Change the interface</h3>
-              <p>Install themes, new layouts or a whole replacement frontend.</p>
+              <h3>Make the interface yours</h3>
+              <p>Themes, layouts, whole replacement frontends. Modding is welcome here.</p>
             </li>
             <li>
               <h3>Sideload anything</h3>
               <p>
-                Homebrew, prototypes, your friend's jam game. Copy it over and it runs,
-                with no unlocking and no fee.
+                Homebrew, prototypes, your friend's jam game. Drop it on and play, with no
+                unlock and no fee.
               </p>
             </li>
             <li>
               <h3>Play with friends</h3>
               <p>
-                Sign in with Rotur to see your friends, and chat in originChats on the
-                handheld or in a browser.
+                One Rotur account for your profile and friends, and originChats for talking,
+                on the handheld and on the web.
               </p>
             </li>
           </ul>
@@ -107,7 +107,7 @@ export default function Home() {
 
       <section className="section stores">
         <div className="wrap">
-          <h2>Three stores</h2>
+          <h2>Three stores, one console</h2>
           <ul className="store-menu glass">
             {stores.map((s) => (
               <li key={s.name}>
@@ -131,22 +131,25 @@ export default function Home() {
             alt="The back of the Warpdrive, showing its contoured grips and analog triggers"
           />
           <div>
-            <h2>Under the shell</h2>
+            <h2>Small, sharp, and built to hold</h2>
             <dl className="specs">
               <div>
                 <dt className="chrome">258 ppi</dt>
                 <dd>
-                  720 × 720 pixels on a 3.95-inch square screen. A 24-inch 4K monitor
-                  has 184 ppi.
+                  A 720 × 720 square screen at 3.95 inches — sharper than a 24-inch 4K
+                  monitor at 184 ppi.
                 </dd>
               </div>
               <div>
                 <dt className="chrome">8 GB</dt>
-                <dd>Of LPDDR4X memory, next to a Snapdragon 778G-class chip.</dd>
+                <dd>
+                  Of LPDDR4X beside a Snapdragon 778G-class chip. Room to be ambitious,
+                  honest enough to reward optimization.
+                </dd>
               </div>
               <div>
                 <dt className="chrome">7 h</dt>
-                <dd>Of play on demanding games. Lighter games last longer.</dd>
+                <dd>Of play on demanding games. Lighter games stretch it further.</dd>
               </div>
             </dl>
             <Link className="text-link" to="/gamers">More about the hardware</Link>
@@ -157,12 +160,12 @@ export default function Home() {
       <section className="section">
         <div className="wrap split-band glass">
           <div>
-            <h2>You keep most of each sale</h2>
+            <h2>Developers keep most of it</h2>
             <p>
-              Making games for Warpdrive is free. There's no dev kit to buy and no
-              application to fill in.
+              Making games for Warpdrive is free, with no dev kit to buy and nothing to
+              apply for. When you sell, the split favors you.
             </p>
-            <Link className="text-link" to="/developers">How to make games for it</Link>
+            <Link className="text-link" to="/developers">Start making games</Link>
           </div>
           <Splits />
         </div>
@@ -170,10 +173,10 @@ export default function Home() {
 
       <section className="section join">
         <div className="wrap join-inner">
-          <h2>Come say hi</h2>
+          <h2>Build it with us</h2>
           <p>
-            Warpdrive is built in the open. The team hangs out on Discord, and the code
-            is on GitHub.
+            Warpdrive is made in the open. Talk to the team, share what you're making, and
+            follow along on GitHub.
           </p>
           <div className="actions">
             <a className="gel" href={links.discord} target="_blank" rel="noreferrer">Join the Discord</a>

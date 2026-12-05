@@ -11,7 +11,7 @@ const callouts = [
   },
   {
     title: 'Hall effect sticks',
-    sub: 'No drift here either',
+    sub: 'Both of them',
     point: [475, 415],
     label: [40, 400],
     side: 'left',
@@ -68,10 +68,10 @@ export default function Gamers() {
   return (
     <>
       <header className="page-head wrap">
-        <h1>The Warpdrive, part by part</h1>
+        <h1>A handheld for the games you love keeping</h1>
         <p className="lede">
-          A square screen, Hall effect sticks and triggers, and a cartridge slot along
-          the bottom edge.
+          Cartridges and downloads in one library, an interface you can make your own, and
+          your friends one tap away.
         </p>
       </header>
 
@@ -111,9 +111,9 @@ export default function Gamers() {
           <div className="density-copy">
             <h2>Sharper than a 4K monitor</h2>
             <p>
-              The screen is 720 by 720 pixels in 3.95 inches, which works out to 258
-              pixels per inch. A 24-inch 4K monitor has 184 ppi. Small text stays readable,
-              and pixel art scales without blurring.
+              The screen is a perfect square: 720 by 720 pixels in 3.95 inches. That packs
+              258 pixels into every inch, where a 24-inch 4K monitor manages 184. Text is
+              crisp and pixel art stays clean at every scale.
             </p>
           </div>
           <div className="density-tiles">
@@ -141,19 +141,20 @@ export default function Gamers() {
       <section className="section">
         <div className="wrap pillars">
           <article>
-            <h2>Cartridges and downloads</h2>
+            <h2>Cartridges and downloads, both yours</h2>
             <p>
-              A cartridge plays straight from the slot, and you can lend it, trade it or
-              keep it on a shelf. A downloaded game is tied to your Rotur account and keeps
-              working without a subscription.
+              Buy a game on a cartridge and it plays straight from the slot. Buy it
+              digitally and it's tied to your account, not to a subscription. Lend
+              cartridges, trade them, keep a shelf.
             </p>
           </article>
           <article>
-            <h2>Change how it looks</h2>
+            <h2>Make it look like yours</h2>
             <p>
-              The themes and frontends store has free skins, layouts and full replacement interfaces
-              made by other players. The homebrew store is right next to it, and you can
-              copy your own projects onto the handheld whenever you like.
+              The themes and frontends store is full of free skins, layouts and whole
+              replacement interfaces made by the community. The homebrew store sits beside
+              it, and sideloading your own projects is always allowed — nothing to unlock
+              first.
             </p>
           </article>
         </div>
@@ -162,27 +163,27 @@ export default function Gamers() {
       <section className="section">
         <div className="wrap feel glass">
           <div>
-            <h2>Built for long sessions</h2>
+            <h2>Made to be held for hours</h2>
             <p>
-              The sticks and analog triggers use Hall effect sensors, which read position
-              with magnets. Nothing rubs inside, so they don't wear down and start to
-              drift. The grips curve into your palms, and the triggers sit under your
-              fingers.
+              Hall effect sensors in both sticks and both analog triggers track position
+              with magnets, so there's nothing rubbing inside to wear out and drift. The
+              grips curve into your palms, and the triggers sit where your fingers rest.
             </p>
           </div>
           <div className="battery">
             <p className="chrome battery-num">7 h</p>
-            <p>Of play on demanding games. Lighter games last longer.</p>
+            <p>Of play on demanding games. Lighter games stretch it further.</p>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap friends">
-          <h2>Play with friends</h2>
+          <h2>Your friends are already here</h2>
           <p>
-            Warpdrive uses Rotur accounts, so your profile, friends and badges are the same
-            on the handheld and on the web. Chat happens in originChats.
+            Warpdrive uses Rotur accounts, so your profile, friends and badges follow you
+            from the handheld to the web. Talk in originChats, and see what your friends
+            are up to.
           </p>
           <Link className="gel" to="/account">Sign in with Rotur</Link>
         </div>
