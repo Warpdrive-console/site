@@ -25,17 +25,9 @@ the static render in `public/img/` shows instead. Drag rotates it; no zoom.
 
 ## Hosting
 
-GitHub Pages: push this folder to a repo named `warpdrive-console.github.io` (or any repo
-with a custom domain attached), then in the repo settings set Pages -> Source -> GitHub
-Actions. The included workflow builds and deploys on every push to main. The build also
-writes `dist/404.html`, which is how the `/gamers`-style routes survive a direct visit
-on Pages.
-
-Don't use a plain project repo without a custom domain: the site would live under
-`/repo-name/` and every absolute path (routes, model, images) would break.
-
-Netlify and Vercel also work as-is: `public/_redirects` and `vercel.json` cover their
-route fallbacks.
+Deployed on Cloudflare Pages (`npm run build`, output directory `dist`).
+`public/_redirects` covers SPA route fallbacks on Cloudflare Pages and Netlify;
+`vercel.json` covers Vercel.
 
 ## Layout
 
