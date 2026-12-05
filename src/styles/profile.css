@@ -97,8 +97,8 @@
   padding: 2px 12px;
   border-radius: 8px;
   font-size: 15px;
-  background: color-mix(in srgb, var(--accent) calc(0.1 * 100%), transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) calc(0.3 * 100%), transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .profile-actions {

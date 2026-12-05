@@ -95,8 +95,8 @@ export default function Account() {
       <header className="page-head wrap">
         <h1>Your Warpdrive account</h1>
         <p className="lede">
-          Warpdrive uses Rotur accounts. Sign in once and your profile, friends and badges
-          are the same on the handheld, in originChats and here.
+          Warpdrive uses Rotur accounts. It's the same account on the handheld, in
+          originChats and on this site.
         </p>
       </header>
 
@@ -104,8 +104,8 @@ export default function Account() {
         <div className="wrap">
           <h2>Console color</h2>
           <p className="color-lede">
-            Pick the color of your Warpdrive, and this site wears it too. Until you pick,
-            the site rolls a new color every visit.
+            Pick your Warpdrive's color and this site will match it. If you don't pick
+            one, you get a random color each visit.
           </p>
           <ColorPicker />
         </div>
@@ -124,13 +124,13 @@ export default function Account() {
               <div className="glass account-panel signin">
                 <h2>Sign in with Rotur</h2>
                 <p>
-                  A Rotur window opens, you sign in there, and you're back here with your
-                  profile. Warpdrive never sees your password.
+                  A Rotur window opens for you to sign in, then you're back here with your
+                  profile. Your password goes to Rotur, not to Warpdrive.
                 </p>
                 {err && <p className="notice notice-error" role="alert">{err}</p>}
                 <button className="gel" type="button" onClick={onSignIn}>Sign in with Rotur</button>
                 <p className="signin-new">
-                  No account yet? You can make one in the same window.
+                  No account yet? You can make one in that window.
                 </p>
               </div>
             )}

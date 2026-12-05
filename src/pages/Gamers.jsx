@@ -11,7 +11,7 @@ const callouts = [
   },
   {
     title: 'Hall effect sticks',
-    sub: 'Both of them',
+    sub: 'No drift here either',
     point: [475, 415],
     label: [40, 400],
     side: 'left',
@@ -39,17 +39,39 @@ const callouts = [
   },
 ]
 
-const MM = 2
-const TILE = 240
+function calloutPath({ point, label, side }) {
+  const [px, py] = point
+  const [lx, ly] = label
+  if (side === 'left') {
+    return `M${px},${py} L${lx + 330},${ly} L${lx},${ly}`
+  }
+  if (side === 'right') {
+    return `M${px},${py} L${lx - 20},${ly} L${lx + 230},${ly}`
+  }
+  return `M${px},${py} L${lx},${ly - 44}`
+}
+
+const screens = [
+  { name: 'Warpdrive', ppi: 258 },
+  { name: '24-inch 4K monitor', ppi: 184 },
+]
+
+const SAMPLE_MM = 2
+const TILE_PX = 240
+
+function pixelPitch(ppi) {
+  const pixelsInSample = (SAMPLE_MM * ppi) / 25.4
+  return TILE_PX / pixelsInSample
+}
 
 export default function Gamers() {
   return (
     <>
       <header className="page-head wrap">
-        <h1>A handheld for the games you love keeping</h1>
+        <h1>The Warpdrive, part by part</h1>
         <p className="lede">
-          Cartridges and downloads in one library, an interface you can make your own,
-          and your friends one tap away.
+          A square screen, Hall effect sticks and triggers, and a cartridge slot along
+          the bottom edge.
         </p>
       </header>
 
@@ -62,18 +84,10 @@ export default function Gamers() {
               {callouts.map((c) => {
                 const [px, py] = c.point
                 const [lx, ly] = c.label
-                let path
-                if (c.side === 'left') {
-                  path = `M${px},${py} L${lx + 330},${ly} L${lx},${ly}`
-                } else if (c.side === 'right') {
-                  path = `M${px},${py} L${lx - 20},${ly} L${lx + 230},${ly}`
-                } else {
-                  path = `M${px},${py} L${lx},${ly - 44}`
-                }
                 const anchor = c.side === 'bottom' ? 'middle' : 'start'
                 return (
                   <g key={c.title} className="callout">
-                    <path d={path} />
+                    <path d={calloutPath(c)} />
                     <circle cx={px} cy={py} r="7" />
                     <text x={lx} y={ly - 14} textAnchor={anchor} className="callout-title">{c.title}</text>
                     <text x={lx} y={ly + 26} textAnchor={anchor} className="callout-sub">{c.sub}</text>
@@ -97,33 +111,24 @@ export default function Gamers() {
           <div className="density-copy">
             <h2>Sharper than a 4K monitor</h2>
             <p>
-              The screen is a perfect square: 720 by 720 pixels in 3.95 inches. That packs
-              258 pixels into every inch, where a 24-inch 4K monitor manages 184. Text is
-              crisp and pixel art stays clean at every scale.
+              The screen is 720 by 720 pixels in 3.95 inches, which works out to 258
+              pixels per inch. A 24-inch 4K monitor has 184 ppi. Small text stays readable,
+              and pixel art scales without blurring.
             </p>
           </div>
           <div className="density-tiles">
-            {[
-              {
-                name: 'Warpdrive',
-                ppi: 258,
-              },
-              {
-                name: '24-inch 4K monitor',
-                ppi: 184,
-              },
-            ].map((d) => {
-              const pitch = TILE / (MM * d.ppi / 25.4)
+            {screens.map((screen) => {
+              const pitch = pixelPitch(screen.ppi)
               return (
-                <figure key={d.name} className="tile">
+                <figure key={screen.name} className="tile">
                   <div
                     className="tile-grid"
                     style={{ backgroundSize: `${pitch}px ${pitch}px` }}
                     aria-hidden="true"
                   />
                   <figcaption>
-                    <strong>{d.ppi} ppi</strong>
-                    {d.name}
+                    <strong>{screen.ppi} ppi</strong>
+                    {screen.name}
                   </figcaption>
                 </figure>
               )
@@ -136,18 +141,19 @@ export default function Gamers() {
       <section className="section">
         <div className="wrap pillars">
           <article>
-            <h2>Cartridges and downloads, both yours</h2>
+            <h2>Cartridges and downloads</h2>
             <p>
-              Buy a game on a cartridge and it plays straight from the slot. Buy it digitally and it's tied to your account, not to a
-              subscription. Lend cartridges, trade them, keep a shelf.
+              A cartridge plays straight from the slot, and you can lend it, trade it or
+              keep it on a shelf. A downloaded game is tied to your Rotur account and keeps
+              working without a subscription.
             </p>
           </article>
           <article>
-            <h2>Make it look like yours</h2>
+            <h2>Change how it looks</h2>
             <p>
-              The themes and frontends store is full of free skins, layouts and whole
-              replacement interfaces the community made. The homebrew store sits beside it,
-              and sideloading your own projects is always allowed. Nothing to unlock first.
+              The themes and frontends store has free skins, layouts and full replacement interfaces
+              made by other players. The homebrew store is right next to it, and you can
+              copy your own projects onto the handheld whenever you like.
             </p>
           </article>
         </div>
@@ -156,29 +162,27 @@ export default function Gamers() {
       <section className="section">
         <div className="wrap feel glass">
           <div>
-            <h2>Made to be held for hours</h2>
+            <h2>Built for long sessions</h2>
             <p>
-              Hall effect sensors in both sticks and both analog triggers track position
-              with magnets, so there's nothing rubbing inside to wear out and drift. The
-              grips curve into your palms, and the triggers sit where your fingers rest.
+              The sticks and analog triggers use Hall effect sensors, which read position
+              with magnets. Nothing rubs inside, so they don't wear down and start to
+              drift. The grips curve into your palms, and the triggers sit under your
+              fingers.
             </p>
           </div>
           <div className="battery">
             <p className="chrome battery-num">7 h</p>
-            <p>
-              Of play on demanding games. In shorter sessions, a charge lasts longer still.
-            </p>
+            <p>Of play on demanding games. Lighter games last longer.</p>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap friends">
-          <h2>Your friends are already here</h2>
+          <h2>Play with friends</h2>
           <p>
-            Warpdrive uses Rotur accounts, so your profile, friends and badges follow you
-            from the handheld to the web. Talk in originChats, and see what your friends
-            are up to.
+            Warpdrive uses Rotur accounts, so your profile, friends and badges are the same
+            on the handheld and on the web. Chat happens in originChats.
           </p>
           <Link className="gel" to="/account">Sign in with Rotur</Link>
         </div>

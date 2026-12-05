@@ -10,12 +10,12 @@
 }
 
 .account-panel {
-  padding: 40px;
+  padding: var(--panel-pad);
 }
 
 .signin {
   display: grid;
-  gap: 18px;
+  gap: var(--gap-copy);
   justify-items: start;
   max-width: 520px;
 }
@@ -32,7 +32,8 @@
 .lookup {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--gap-copy);
+  padding-top: var(--panel-pad);
 }
 
 .lookup > p {
@@ -65,16 +66,8 @@
     grid-template-columns: 1fr;
   }
 
-  .signin {
-    aspect-ratio: auto;
-  }
-
-  .account-grid > * {
-  min-width: 0;
-}
-
-.account-panel {
-    padding: 28px;
+  .lookup {
+    padding-top: 0;
   }
 }
 
@@ -83,7 +76,7 @@
 }
 
 .color-lede {
-  margin-top: 10px;
+  margin-top: var(--gap-copy);
   color: var(--ink-soft);
 }
 
@@ -91,7 +84,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 22px;
+  margin-top: var(--gap-block);
 }
 
 .color-chip {

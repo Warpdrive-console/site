@@ -2,7 +2,7 @@ export const links = {
   discord: 'https://discord.gg/JQXkMrpuQu',
   github: 'https://github.com/warpdrive-console',
   roturDocs: 'https://docs.rotur.dev',
-  originChats: 'https://originchats.mistium.com',
+  originChats: 'https://originchats.com/invite/chats.warpdrive.team',
 }
 
 export const rotur = {

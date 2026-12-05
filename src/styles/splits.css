@@ -1,3 +1,22 @@
+.split-band {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: center;
+  padding: var(--panel-pad);
+}
+
+.split-band h2 {
+  margin-bottom: var(--gap-copy);
+}
+
+@media (max-width: 900px) {
+  .split-band {
+    grid-template-columns: 1fr;
+    gap: var(--gap-block);
+  }
+}
+
 .splits {
   display: grid;
   gap: 26px;

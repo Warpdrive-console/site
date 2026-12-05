@@ -98,7 +98,7 @@ export default function Hero3D({ fallback }) {
             />
           </Canvas>
           <div className="hero-shadow" aria-hidden="true" />
-          <p className="hero-drag tech" aria-hidden="true">drag to turn it over</p>
+          <p className="hero-drag" aria-hidden="true">Drag to turn it around</p>
         </Suspense>
       </div>
     </HeroBoundary>

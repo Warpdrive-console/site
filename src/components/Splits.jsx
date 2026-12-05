@@ -1,12 +1,6 @@
 const rows = [
-  {
-    label: 'Digital titles',
-    dev: 90,
-  },
-  {
-    label: 'Physical cartridges',
-    dev: 75,
-  },
+  { label: 'Digital titles', dev: 90 },
+  { label: 'Physical cartridges', dev: 75 },
 ]
 
 export default function Splits() {

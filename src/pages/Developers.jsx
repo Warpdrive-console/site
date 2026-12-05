@@ -6,47 +6,43 @@ import '../styles/splits.css'
 const steps = [
   {
     title: 'Build',
-    body: 'Make your game with the engine you already like, web or native. There\'s no dev kit to buy and no application to fill in.',
+    body: 'Make your game in any engine that exports to the web or to Android.',
   },
   {
     title: 'Sideload',
-    body: 'Put builds straight onto your own Warpdrive to test them on the real screen and real controls.',
+    body: 'Copy builds onto your own Warpdrive and test them on the real screen and controls.',
   },
   {
     title: 'Share',
-    body: 'Publish free builds to the homebrew store any time, and get feedback in originChats while you work.',
+    body: 'Post free builds to the homebrew store whenever you want, and ask for feedback in originChats.',
   },
   {
     title: 'Release',
-    body: 'Submit to the Warpdrive store. Sell digitally and keep 90%, or press cartridges and keep 75%.',
+    body: 'Submit your game to the Warpdrive store. You keep 90% of digital sales and 75% of cartridge sales.',
   },
 ]
 
 export default function Developers() {
   return (
     <>
-      <header className="dev-head">
-        <div className="wrap">
-          <h1>Make games for Warpdrive, for free</h1>
-          <p className="lede">
-            No kit to buy, nothing to apply for, no gatekeeping. If you can build it,
-            you can run it on Warpdrive and share it.
-          </p>
-        </div>
+      <header className="page-head wrap">
+        <h1>Make games for Warpdrive</h1>
+        <p className="lede">
+          It's free. There's no dev kit to buy, you don't have to apply, and you can use
+          the engine you already know.
+        </p>
       </header>
 
       <section className="section">
         <div className="wrap">
-          <h2>Bring the engine you already use</h2>
+          <h2>Bring your own engine</h2>
           <p className="runtime-lede">
-            Warpdrive gives web and native developers the same footing: a web runtime for
-            TurboWarp, Scratch mods and HTML5 exports, and Android binary support for
-            everything that compiles. If your engine ships either, it ships here.
+            Warpdrive runs web games in a built-in browser engine, and native games as
+            Android builds. If your engine exports to either, your game will run.
           </p>
           <div className="runtimes">
             <article className="runtime glass">
-              <p className="tech">web runtime</p>
-              <h3>Runs in the built-in web engine</h3>
+              <h3>Web games</h3>
               <ul>
                 {engines.web.map((e) => (
                   <li key={e}>{e}</li>
@@ -54,8 +50,7 @@ export default function Developers() {
               </ul>
             </article>
             <article className="runtime glass">
-              <p className="tech">android binaries</p>
-              <h3>Runs as a native build</h3>
+              <h3>Android builds</h3>
               <ul>
                 {engines.native.map((e) => (
                   <li key={e}>{e}</li>
@@ -64,60 +59,55 @@ export default function Developers() {
             </article>
           </div>
           <p className="runtime-note">
-            These are the ones we've verified so far: anything else that exports HTML5 or
-            an Android binary runs too. SDKs for a handful of these engines are in active
-            development, alongside a frontend SDK for building your own console UI. Both
-            are open on <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>.
+            These are the engines we've tested. Anything else that exports HTML5 or an
+            Android build should run too. We're also writing SDKs for some of these
+            engines, and one for building your own console frontend. They're all on{' '}
+            <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>.
           </p>
         </div>
       </section>
 
       <section className="section">
-        <div className="wrap dev-hw glass">
+        <div className="wrap dev-target">
+          <div className="target-screen" aria-hidden="true">
+            <span>720</span>
+            <span>720</span>
+          </div>
           <div>
-            <h2>Honest hardware</h2>
+            <h2>One machine to test on</h2>
             <p>
-              Every unit pairs a Snapdragon 778G-class chip with 8 GB of LPDDR4X and that
-              720 × 720 screen. It's the middle ground on purpose: enough headroom that a
-              jam build runs fine, and enough of a ceiling that optimizing your game is
-              worth your while.
+              Every Warpdrive has the same hardware: a Snapdragon 778G-class chip, 8 GB of
+              LPDDR4X, a 720 × 720 screen, two Hall effect sticks and two analog triggers.
+              If it runs well on yours, it runs well on everyone's.
+            </p>
+            <p>
+              A jam game runs fine without any tuning. A bigger game will need some
+              optimizing, and the fixed hardware makes that work go further.
+            </p>
+            <p>
+              The square screen fits UI without letterboxing, and pixel art scales cleanly
+              at 2×, 3× and 4×.
             </p>
           </div>
-          <dl className="hw-specs">
-            <div>
-              <dt className="chrome">778G</dt>
-              <dd>-class Snapdragon</dd>
-            </div>
-            <div>
-              <dt className="chrome">8 GB</dt>
-              <dd>LPDDR4X memory</dd>
-            </div>
-            <div>
-              <dt className="chrome">720²</dt>
-              <dd>pixels, one square</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
       <section className="section">
-        <div className="wrap dev-split">
+        <div className="wrap split-band glass">
           <div>
-            <h2>The split</h2>
+            <h2>What you keep</h2>
             <p>
-              You made the game, so you keep the bigger share. Physical cartridges have a
-              different split from digital titles, and homebrew is free to publish.
+              Digital and cartridge sales split differently. Publishing to the homebrew
+              store is free.
             </p>
           </div>
-          <div className="glass dev-split-panel">
-            <Splits />
-          </div>
+          <Splits />
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <h2>From idea to release</h2>
+          <h2>From first build to release</h2>
           <ol className="steps">
             {steps.map((s, i) => (
               <li key={s.title} className="step">
@@ -131,35 +121,14 @@ export default function Developers() {
       </section>
 
       <section className="section">
-        <div className="wrap dev-target">
-          <div className="target-screen" aria-hidden="true">
-            <span>720</span>
-            <span>720</span>
-          </div>
-          <div>
-            <h2>One screen to design for</h2>
-            <p>
-              Every Warpdrive has the same square display, two Hall effect sticks
-              and two analog triggers. Design for one resolution and one set of controls,
-              and it looks the way you meant on every unit.
-            </p>
-            <p>
-              Square makes some things easier than you'd think: UI fits without letterboxing,
-              and pixel art scales cleanly at 2×, 3×, 4× and up.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
         <div className="wrap dev-accounts glass">
           <div>
             <h2>Your players are already signed in</h2>
             <p>
-              Warpdrive accounts are Rotur accounts. Your game can show a player's name
-              and avatar, see their friends and hand out badges, without you building
-              sign-up, passwords or moderation tools. The same account works on the web,
-              so your game's site can use Sign in with Rotur too.
+              Warpdrive accounts are Rotur accounts. Your game can show a player's name and
+              avatar, read their friends list and give out badges, and you don't have to
+              build sign-up, passwords or moderation. Your game's website can use Sign in
+              with Rotur too.
             </p>
           </div>
           <div className="dev-links">
@@ -171,10 +140,10 @@ export default function Developers() {
 
       <section className="section join">
         <div className="wrap join-inner">
-          <h2>Ask anything, share everything</h2>
+          <h2>Stuck on something?</h2>
           <p>
-            The team and other developers hang out in the Discord. The SDKs, issues and
-            examples live on GitHub.
+            Ask on Discord, where the team and other developers hang out. The SDKs, issues
+            and examples are on GitHub.
           </p>
           <div className="actions">
             <a className="gel" href={links.discord} target="_blank" rel="noreferrer">Join the Discord</a>

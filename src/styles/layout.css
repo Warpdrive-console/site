@@ -15,7 +15,7 @@ main {
   padding-top: 72px;
   padding-bottom: 24px;
   display: grid;
-  gap: 16px;
+  gap: var(--gap-copy);
 }
 
 .page-head h1 {
@@ -30,7 +30,7 @@ main {
 
 .text-link {
   display: inline-block;
-  margin-top: 18px;
+  margin-top: var(--gap-copy);
   font-weight: 600;
   text-underline-offset: 4px;
 }
@@ -38,8 +38,8 @@ main {
 .notice {
   padding: 12px 16px;
   border-radius: 12px;
-  background: color-mix(in srgb, var(--accent) calc(0.1 * 100%), transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) calc(0.3 * 100%), transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .notice-error {
@@ -50,10 +50,8 @@ main {
 
 .join-inner {
   display: grid;
-  justify-items: center;
-  gap: 18px;
-  text-align: center;
-  padding-block: 32px 16px;
+  justify-items: start;
+  gap: var(--gap-copy);
 }
 
 @media (max-width: 760px) {

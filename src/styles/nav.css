@@ -24,7 +24,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--metal);
+  font-family: var(--display);
   font-size: 14px;
   letter-spacing: 0.04em;
   color: var(--ink);
@@ -66,8 +66,8 @@
 }
 
 .nav-links a.active {
-  background: color-mix(in srgb, var(--accent) calc(0.14 * 100%), transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) calc(0.35 * 100%), transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .nav-out {
